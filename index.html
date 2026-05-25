@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordSpark — Daily Vocabulary Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">
+      <span class="spark">✦</span> WordSpark
+    </div>
+    <div class="header-actions">
+      <button id="btn-review" title="Review Mode" aria-label="Review">📖</button>
+      <button id="btn-dark" title="Toggle Dark Mode" aria-label="Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <div id="stats-bar">
+    <div class="stat"><span id="stat-streak">0</span><small>day streak</small></div>
+    <div class="stat"><span id="stat-learned">0</span><small>words learned</small></div>
+  </div>
+
+  <main id="main">
+    <p class="date-label" id="date-label"></p>
+    <p class="subtitle">Your word for today</p>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-front">
+          <span class="word" id="card-word"></span>
+          <span class="pronunciation" id="card-pron"></span>
+          <span class="pos" id="card-pos"></span>
+          <span class="tap-hint">tap to reveal</span>
+        </div>
+        <div class="flashcard-back">
+          <span class="definition" id="card-def"></span>
+          <span class="example" id="card-example"></span>
+          <div class="difficulty" id="card-diff"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-learned" class="btn btn-primary">✓ Mark as Learned</button>
+      <button id="btn-share" class="btn btn-secondary">📋 Share Word</button>
+    </div>
+  </main>
+
+  <main id="review" class="hidden">
+    <h2>Review Words</h2>
+    <p class="subtitle">Practice your vocabulary</p>
+    <div id="review-list" class="review-grid"></div>
+    <button id="btn-back" class="btn btn-secondary" style="margin-top:1.5rem">← Back to Today</button>
+  </main>
+
+  <footer>
+    <p>WordSpark — Expand your vocabulary, one word at a time.</p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
